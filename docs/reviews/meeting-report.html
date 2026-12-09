@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Skill review — meeting-report</title>
+<style>
+  :root {
+    --paper: #f6f5f2; --card: #fff; --ink: #14181f; --muted: #5f6875;
+    --line: #dfe2e7; --line-strong: #c4cad2; --accent: #1f5f5b;
+    --green: #1f7a4d; --amber: #a96500; --red: #b42318; --violet: #6d5aa8;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(246,245,242,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; gap: 14px; min-height: 50px; flex-wrap: wrap; }
+  .brand { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  nav { margin-left: auto; display: flex; gap: 12px; flex-wrap: wrap; }
+  nav a { font-size: 11.5px; color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  header { padding: 40px 0 10px; }
+  .kicker { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 10px; }
+  h1 code { font-size: inherit; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 18px; max-width: 850px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 10px; font-size: 11.5px; color: var(--muted); }
+  .chip b { color: var(--ink); }
+  .status { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 4px 8px; border-radius: 6px; }
+  .status.draft { background: #eef0f3; color: var(--muted); }
+  .status.revise { background: #fbf0dc; color: var(--amber); }
+  .status.approved { background: #e7f4ec; color: var(--green); }
+  .status.rejected { background: #fbe9e7; color: var(--red); }
+
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 16px; overflow: hidden; scroll-margin-top: 64px; }
+  .sec-head { padding: 16px 22px 13px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .sec-head .n { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 12px; }
+  .body { padding: 18px 22px 22px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  .callout { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; background: #fcfdfd; margin-bottom: 16px; }
+  .callout b { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 5px; }
+  .callout p { margin: 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0 14px; }
+  caption { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; padding-bottom: 6px; }
+  th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 1px solid var(--line-strong); padding: 7px 8px; }
+  td { border-bottom: 1px solid var(--line); padding: 8px; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.mono, code { font-family: var(--mono); font-size: 11.5px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; background: #fff; }
+  .box h3 { margin: 0 0 7px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .box ul { margin: 0; padding-left: 17px; }
+  .box li { font-size: 12.5px; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 14px; }
+  .step { border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; font-size: 12px; background: #fff; }
+  .step.hot { border-color: #b8d0cd; background: #e6efee; }
+  .arrow { color: var(--line-strong); }
+  .metric { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .metric span { border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; font-size: 11.5px; color: var(--muted); }
+  .metric b { color: var(--ink); }
+
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist li::before { content: "☐"; margin-right: 8px; color: var(--muted); }
+
+  .decision { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .decision div { border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12px; text-align: center; color: var(--muted); }
+  .decision div.approved { border-color: #bfe0cb; background: #e7f4ec; color: var(--green); font-weight: 700; }
+
+  footer { padding: 8px 0 40px; color: var(--muted); font-size: 11.5px; }
+  footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 14px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .decision { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body { background: #fff; font-size: 10pt; }
+    .topbar { display: none; }
+    .wrap { max-width: none; padding: 0; }
+    section { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">Skill review</span>
+    <nav aria-label="Разделы ревью">
+      <a href="#problem">Проблема</a>
+      <a href="#github">GitHub</a>
+      <a href="#science">Наука</a>
+      <a href="#design">Дизайн</a>
+      <a href="#metrics">Метрики</a>
+      <a href="#sources">Источники</a>
+      <a href="#decision">Решение</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <header>
+    <div class="kicker">План навыка · на ревью</div>
+    <h1><code>meeting-report</code></h1>
+    <p class="sub">Запись встречи → транскрипт с таймкодами (faster-whisper) → автономный HTML-отчёт с договорённостями-доказательствами → PDF headless-печатью.</p>
+    <div class="chips">
+      <span class="chip">Домен: <b>reports</b></span>
+      <span class="chip">Приоритет: <b>P1 (запрос пользователя)</b></span>
+      <span class="chip">Автор: <b>Kauter1989 (агент lead)</b></span>
+      <span class="chip">Дата: <b>2026-12-09</b></span>
+      <span class="chip">Источники: <b>10</b></span>
+      <span class="status approved">approved</span>
+    </div>
+
+    <div class="callout">
+      <b>Запрос решения</b>
+      <p>Утвердить создание навыка <code>reports/meeting-report</code>: локальная транскрибация
+      аудио/видеозаписи встречи (faster-whisper large-v3 на GPU, int8-фолбэк на CPU), анализ агентом
+      в <code>analysis.json</code>, сборка автономного HTML (пункты обсуждения, договорённости
+      с таймкодами и цитатами, открытые вопросы, следующие шаги) и экспорт в PDF headless-печатью
+      Chrome/Edge. Диаризация — явный не-цель v1. Проверочные скрипты — только stdlib;
+      ASR-зависимости объяснены. Пример синтетический, воспроизводится без сети и ASR.</p>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="sec-head">
+      <span class="n">01</span>
+      <h2>Проблема и границы</h2>
+    </div>
+    <div class="body">
+      <p>Записи встреч (Телемост, Zoom, диктофон) накапливаются, но не превращаются в проверяемые
+      протоколы: ручная расшифровка часовой записи занимает часы, а пересказ без таймкодов нельзя
+      проверить по записи. Навык автоматизирует цепочку «запись → транскрипт → отчёт HTML + PDF»
+      и требует доказательство (таймкод + цитата) для каждой договорённости. Запрос пользователя
+      от 2026-12-09 появился после двух вручную выполненных транскрибаций (09.11 и 09.12.2026).</p>
+      <div class="grid2">
+        <div class="box">
+          <h3>Входит в задачу</h3>
+          <ul>
+            <li>Извлечение аудио из webm/mp4/m4a/wav/ogg/mp3 (PyAV, без внешнего ffmpeg).</li>
+            <li>Транскрибация faster-whisper с VAD и таймкодами сегментов; GPU/CPU-фолбэк.</li>
+            <li>Анализ агентом: темы, договорённости, открытые вопросы, шаги → analysis.json.</li>
+            <li>Автономный HTML по шаблону; строгая проверка доказательств по транскрипту.</li>
+            <li>PDF headless-печатью Chrome/Edge; проверка сигнатуры %PDF-.</li>
+            <li>Синтетический пример и stdlib-валидаторы.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Не входит</h3>
+          <ul>
+            <li>Диаризация (разделение спикеров) — v1 атрибутирует по содержанию с оговоркой.</li>
+            <li>Облачные ASR-API — запись не покидает машину.</li>
+            <li>Оценка участников и персональные данные в общих примерах.</li>
+            <li>Отправка отчёта (почта, мессенджеры) — только локальные файлы.</li>
+            <li>Юридически значимый протокол — отчёт является черновиком для проверки человеком.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="github">
+    <div class="sec-head">
+      <span class="n">02</span>
+      <h2>GitHub-аналоги</h2>
+      <p>минимум три репозитория</p>
+    </div>
+    <div class="body">
+      <table>
+        <caption>Что уже существует и что из этого следует</caption>
+        <thead><tr><th>Репозиторий</th><th>Лицензия</th><th>Коммит</th><th>Подход</th><th>Берём</th><th>Отвергаем</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">SYSTRAN/faster-whisper</td><td>MIT</td><td class="mono">2026-11-25</td><td>ASR Whisper на CTranslate2, VAD, int8/float16</td><td>движок; VAD-фильтр; выбор устройства; condition_on_previous_text=False</td><td>только ASR, без отчёта</td></tr>
+          <tr><td class="mono">m-bain/whisperX</td><td>BSD-2-Clause</td><td class="mono">2026-11-21</td><td>пословные таймкоды (alignment), диаризация pyannote, VAD Cut &amp; Merge</td><td>VAD-предсегментация длинных записей против галлюцинаций</td><td>pyannote: gated-модели + HF-токен (сеть, секреты) — вне v1</td></tr>
+          <tr><td class="mono">terravic/meeting-transcript-summary-skill</td><td>Apache-2.0</td><td class="mono">2026-12-04</td><td>агент-навык: транскрипт → summary, решения с rationale, action items, опц. HTML</td><td>структура минут; фактическая обоснованность пунктов</td><td>нет ASR и PDF; вход только готовый транскрипт</td></tr>
+          <tr><td class="mono">gnurio/where-did-we-land</td><td>MIT</td><td class="mono">2026-08-21</td><td>транскрипт → автономный HTML-ledger с цитатами-доказательствами и open loops</td><td>цитата/таймкод на каждое решение; автономность HTML; открытые вопросы</td><td>тематический noir-стиль; нет ASR и PDF</td></tr>
+        </tbody>
+      </table>
+      <p class="mono">Поисковые запросы: meeting transcription summarization minutes whisper pipeline; github agent skill meeting transcript html report; whisperX speaker diarization word timestamps github; faster-whisper CTranslate2 github license.</p>
+    </div>
+  </section>
+
+  <section id="science">
+    <div class="sec-head">
+      <span class="n">03</span>
+      <h2>Научные источники и стандарты</h2>
+      <p>минимум два источника или утверждённый waiver</p>
+    </div>
+    <div class="body">
+      <table>
+        <caption>Что подтверждено и какие есть ограничения</caption>
+        <thead><tr><th>Источник</th><th>Тип</th><th>Вклад</th><th>Ограничение</th><th>Вывод для навыка</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">arXiv:2212.04356 (Radford et al., ICML 2023)</td><td>paper</td><td>Whisper: 680 тыс. ч weak supervision, zero-shot перенос, точность близка к человеческой</td><td>таймкоды приблизительные; галлюцинации на длинном аудио</td><td>large-v3 без дообучения для русской речи; оговорка о точности в отчёте</td></tr>
+          <tr><td class="mono">arXiv:2303.00747 (Bain et al., INTERSPEECH 2023)</td><td>paper</td><td>VAD Cut &amp; Merge улучшает качество и даёт 12× ускорение; sliding window дрейфует</td><td>пословная точность требует forced alignment</td><td>VAD-фильтр + condition_on_previous_text=False; QA против галлюцинаций в тишине</td></tr>
+          <tr><td class="mono">developer.chrome.com — Headless mode</td><td>official spec</td><td>--headless без UI; --print-to-pdf CLI</td><td>нужен установленный Chrome/Edge</td><td>PDF без новых зависимостей; понятная ошибка при отсутствии браузера</td></tr>
+          <tr><td class="mono">ISO 32000-1:2008 (PDF 1.7)</td><td>standard</td><td>стандарт формата PDF</td><td>не регламентирует конвертацию</td><td>валидация PDF по сигнатуре %PDF- и непустому файлу</td></tr>
+          <tr><td class="mono">pyav.org/docs/stable</td><td>official spec</td><td>декодирование и AudioResampler s16/mono/16 кГц</td><td>ответственность за ресемплинг на пользователе</td><td>извлечение аудио без ffmpeg в PATH</td></tr>
+        </tbody>
+      </table>
+      <div class="box">
+        <h3>Waiver научной части</h3>
+        <p>Не требуется: два рецензированных источника (ICML 2023, INTERSPEECH 2023) и четыре официальных спецификации.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="design">
+    <div class="sec-head">
+      <span class="n">04</span>
+      <h2>Синтез и предлагаемый дизайн</h2>
+    </div>
+    <div class="body">
+      <p>Все аналоги сходятся в паттерне «ASR → структурированные минуты → автономный HTML»,
+      а научные источники требуют VAD-предсегментации и оговорки о точности. Пробел аналогов —
+      полная цепочка с PDF и проверяемыми доказательствами; её и закрывает навык.
+      Решение автора (не источник): формат analysis.json и пороги strict-валидации.</p>
+      <div class="flow">
+        <span class="step hot">запись (webm/mp4/…)</span><span class="arrow">→</span>
+        <span class="step">extract_audio.py (PyAV → WAV 16 кГц)</span><span class="arrow">→</span>
+        <span class="step">transcribe.py (faster-whisper + VAD)</span><span class="arrow">→</span>
+        <span class="step">агент: analysis.json</span><span class="arrow">→</span>
+        <span class="step">build_report.py --strict (HTML)</span><span class="arrow">→</span>
+        <span class="step">make_pdf.py (headless) + check_report.py</span>
+      </div>
+      <div class="grid2">
+        <div class="box">
+          <h3>Вход</h3>
+          <p>Локальный файл записи; опционально язык (по умолчанию ru), модель, устройство,
+          контекст встречи (повестка, участники). Допустим сокращённый вход: готовый
+          transcript.json без аудио.</p>
+        </div>
+        <div class="box">
+          <h3>Выход</h3>
+          <p>В каталоге встречи: транскрипт .txt/.json с таймкодами, analysis.json,
+          автономный report.html, report.pdf; отчёт валидирован (доказательства совпадают
+          с транскриптом, внешних ресурсов нет).</p>
+        </div>
+      </div>
+      <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 7px">Артефакты навыка</h3>
+      <ul>
+        <li><code>SKILL.md</code> — триггеры (RU/EN), процедура, границы, честность, QA</li>
+        <li><code>references/</code> — контракт analysis.json и отчёта; параметры ASR и ограничения (VAD, галлюцинации, таймкоды); правила атрибуции без диаризации</li>
+        <li><code>scripts/</code> — extract_audio.py, transcribe.py (зависимости объяснены), build_report.py, validate_analysis.py, check_report.py, make_pdf.py, make_example.py (stdlib)</li>
+        <li><code>templates/</code> — report.html (автономный, inline CSS, печать A4)</li>
+        <li><code>examples/</code> — синтетическая встреча: transcript.json, analysis.json, example-report.html (+PDF при наличии браузера)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="alternatives">
+    <div class="sec-head">
+      <span class="n">05</span>
+      <h2>Альтернативы и цена</h2>
+    </div>
+    <div class="body">
+      <table>
+        <thead><tr><th>Вариант</th><th>Плюсы</th><th>Цена</th><th>Почему не выбран</th></tr></thead>
+        <tbody>
+          <tr><td>WhisperX + pyannote (диаризация)</td><td>метки спикеров, пословные таймкоды</td><td>gated-модели, HF-токен, сеть, тяжёлые зависимости</td><td>нарушает локальность и простоту установки; диаризация — кандидат на v2</td></tr>
+          <tr><td>Облачный ASR-API</td><td>скорость, не нужен GPU</td><td>запись покидает машину; оплата; секреты</td><td>конфиденциальность встреч — базовое ограничение навыка</td></tr>
+          <tr><td>weasyprint / reportlab для PDF</td><td>чистый Python, без браузера</td><td>тяжёлые зависимости, расхождения CSS-рендера</td><td>headless Chrome/Edge уже установлен на целевых машинах (подтверждено 2026-12-09)</td></tr>
+          <tr><td>whisper.cpp</td><td>нет Python-зависимостей</td><td>сборка бинарника под платформу</td><td>Python-стек — стандарт библиотеки; faster-whisper покрывает GPU/CPU</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <div class="sec-head">
+      <span class="n">06</span>
+      <h2>Метрики и план проверки</h2>
+    </div>
+    <div class="body">
+      <div class="metric">
+        <span><b>Доказательность</b> — 100% договорённостей strict-режима имеют таймкод в пределах записи и цитату-подстроку транскрипта (measured валидатором)</span>
+        <span><b>Автономность HTML</b> — 0 внешних запросов (measured check_report.py)</span>
+        <span><b>Воспроизводимость примера</b> — 3 команды stdlib без сети и ASR (measured прогоном)</span>
+      </div>
+      <ol>
+        <li>make_example.py → синтетические transcript.json и analysis.json; build_report.py --example --strict → examples/example-report.html.</li>
+        <li>validate_analysis.py --strict: каждый таймкод ≤ длительности; каждая цитата — нормализованная подстрока транскрипта; участники не выдуманы (список из транскрипта или помечен «по содержанию»).</li>
+        <li>check_report.py: обязательные секции, формат таймкодов, отсутствие http(s)-ресурсов; make_pdf.py: сигнатура %PDF- и непустой файл (при наличии браузера).</li>
+        <li>Ссылки SKILL.md существуют; карта и README обновлены; триггеры не дублируют pachca-report (чат) и pptx-report (презентации).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="risks">
+    <div class="sec-head">
+      <span class="n">07</span>
+      <h2>Риски и открытые вопросы</h2>
+    </div>
+    <div class="body">
+      <table>
+        <thead><tr><th>Риск</th><th>Вероятность</th><th>Влияние</th><th>Мера</th></tr></thead>
+        <tbody>
+          <tr><td>Галлюцинации ASR на тишине/шуме</td><td>средняя</td><td>выдуманные реплики в отчёте</td><td>VAD-фильтр; no_speech_prob в transcript.json; предупреждение в отчёте; цитаты проверяются по транскрипту</td></tr>
+          <tr><td>Неверная атрибуция спикеров без диаризации</td><td>высокая</td><td>ошибки «кто сказал»</td><td>явная оговорка в шапке отчёта; имена только если звучат в записи; не-цель v1</td></tr>
+          <tr><td>GPU OOM / нет CUDA</td><td>средняя</td><td>срыв транскрибации</td><td>автофолбэк cpu/int8 и модель меньше; параметры в SKILL.md</td></tr>
+          <tr><td>Нет Chrome/Edge для PDF</td><td>низкая</td><td>нет PDF</td><td>понятная ошибка make_pdf.py; HTML остаётся основным артефактом</td></tr>
+          <tr><td>Персональные данные в примере</td><td>низкая</td><td>нарушение §6 AGENTS.md</td><td>пример синтетический: вымышленные имена и организация, без реальных проектов</td></tr>
+        </tbody>
+      </table>
+      <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 7px">Вопросы к ревьюеру</h3>
+      <ol>
+        <li>Имя meeting-report и каталог reports/meeting-report — утвердить?</li>
+        <li>Диаризация вне v1, PDF через headless-браузер, large-v3/int8-фолбэк — приемлемо?</li>
+        <li>Достаточен ли синтетический пример без ASR для Verification Gate (реальный прогон ASR подтверждён вручную 2026-12-09 на записи 55 мин)?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="sec-head">
+      <span class="n">08</span>
+      <h2>Источники</h2>
+      <p>дата обращения обязательна</p>
+    </div>
+    <div class="body">
+      <ol>
+        <li><span class="mono">github.com/SYSTRAN/faster-whisper (MIT, pushed 2026-11-25)</span> — доступно 2026-12-09</li>
+        <li><span class="mono">github.com/m-bain/whisperX (BSD-2-Clause, pushed 2026-11-21)</span> — доступно 2026-12-09</li>
+        <li><span class="mono">github.com/terravic/meeting-transcript-summary-skill (Apache-2.0, pushed 2026-12-04)</span> — доступно 2026-12-09</li>
+        <li><span class="mono">github.com/gnurio/where-did-we-land (MIT, pushed 2026-08-21)</span> — доступно 2026-12-09</li>
+        <li><span class="mono">arxiv.org/abs/2212.04356 — Whisper (ICML 2023)</span> — доступно 2026-12-09</li>
+        <li><span class="mono">arxiv.org/abs/2303.00747 — WhisperX (INTERSPEECH 2023)</span> — доступно 2026-12-09</li>
+        <li><span class="mono">developer.chrome.com/docs/automation-and-testing/headless</span> — доступно 2026-12-09</li>
+        <li><span class="mono">iso.org/standard/51502.html — ISO 32000-1:2008</span> — доступно 2026-12-09</li>
+        <li><span class="mono">pyav.org/docs/stable/</span> — доступно 2026-12-09</li>
+        <li><span class="mono">Полный ledger: docs/research/meeting-report.md</span> — 2026-12-09</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="decision">
+    <div class="sec-head">
+      <span class="n">09</span>
+      <h2>Чек-лист и решение</h2>
+      <p>без approved реализация не начинается</p>
+    </div>
+    <div class="body">
+      <ul class="checklist">
+        <li>Изучены минимум 3 GitHub-аналога, лицензии проверены (4 аналога, GitHub API).</li>
+        <li>Изучены минимум 2 научных/официальных источника или утверждён waiver (2 paper + 4 official).</li>
+        <li>Каждое утверждение в дизайне имеет источник или явно помечено как решение автора.</li>
+        <li>Границы и не-цели сформулированы (диаризация, облако, отправка, юр. значимость).</li>
+        <li>Метрики проверяемы, а не оценочны (валидаторы stdlib).</li>
+        <li>План не дублирует существующий навык по триггерам (pachca-report — чаты; pptx-report — презентации; ASR-навыка нет).</li>
+        <li>Артефакты и команды воспроизводимы (пример без сети и ASR).</li>
+      </ul>
+      <div class="decision">
+        <div class="approved">approved</div>
+        <div class="revise">revise</div>
+        <div class="rejected">rejected</div>
+        <div class="draft">draft</div>
+      </div>
+      <p style="margin-top:12px;color:var(--muted);font-size:12px">
+        Решение: approved (2026-12-09). Комментарий ревьюера: «Утвердить — делай»
+        (подтверждение пользователя в сессии 2026-12-09). Имя, границы v1, PDF через
+        headless-браузер и модель по умолчанию приняты без правок.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="row">
+      <span>skills-for-scientists · review template</span>
+      <span>meeting-report · 2026-12-09</span>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

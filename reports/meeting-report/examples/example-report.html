@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пилот распознавания документов (синтетический пример) · 2026-01-15</title>
+<style>
+  :root{
+    --ink:#1c2430; --muted:#5b6675; --line:#dfe4ec; --bg:#f4f6f9; --card:#ffffff;
+    --accent:#1e4f8f; --accent-soft:#e8f0fa; --ok:#1d7a4f; --ok-soft:#e6f4ec;
+    --warn:#9a6b00; --warn-soft:#fdf3dc; --chip:#eef1f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 20px 64px;}
+  header.hero{background:linear-gradient(135deg,#16324f 0%,#1e4f8f 60%,#2a6cb8 100%);
+    color:#fff;border-radius:14px;padding:30px 32px;margin-bottom:26px;}
+  header.hero h1{margin:0 0 6px;font-size:26px;line-height:1.3;font-weight:700;}
+  header.hero .sub{opacity:.92;font-size:15.5px;margin-bottom:18px;}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;font-size:14.5px;}
+  .meta div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+    border-radius:9px;padding:9px 13px;}
+  .meta b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-bottom:2px;font-weight:600;}
+  h2{font-size:21px;margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line);color:#16324f;}
+  h2 .num{display:inline-block;background:var(--accent);color:#fff;border-radius:7px;
+    font-size:14px;padding:2px 9px;margin-right:10px;vertical-align:2px;}
+  h3{font-size:17px;margin:22px 0 8px;color:#16324f;}
+  p{margin:8px 0;}
+  ul{margin:8px 0;padding-left:22px;}
+  li{margin:5px 0;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 22px;margin:14px 0;box-shadow:0 1px 3px rgba(20,35,60,.05);}
+  .summary{border-left:5px solid var(--accent);background:var(--accent-soft);}
+  .note{font-size:13.5px;color:var(--muted);background:#fff;border:1px dashed var(--line);
+    border-radius:9px;padding:10px 14px;margin:14px 0;}
+  .tc{display:inline-block;background:var(--chip);color:#41506b;border-radius:5px;
+    font:12px/1.5 Consolas,"Courier New",monospace;padding:1px 7px;margin:0 2px;white-space:nowrap;vertical-align:1px;}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;
+    overflow:hidden;font-size:14.5px;margin:12px 0;border:1px solid var(--line);}
+  th{background:#16324f;color:#fff;text-align:left;padding:10px 13px;font-size:13.5px;font-weight:600;}
+  td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top;}
+  tr:nth-child(even) td{background:#f8fafc;}
+  .tag{display:inline-block;border-radius:6px;font-size:12px;font-weight:600;padding:2px 9px;white-space:nowrap;}
+  .tag.agreed{background:var(--ok-soft);color:var(--ok);}
+  .tag.requirement{background:#fde8e8;color:#a12626;}
+  .tag.noted{background:var(--chip);color:#41506b;}
+  .tag.open{background:var(--warn-soft);color:var(--warn);}
+  .quote{display:block;margin-top:6px;font-size:13px;color:var(--muted);font-style:italic;}
+  .quote::before{content:"«";}
+  .quote::after{content:"»";}
+  .empty{color:var(--muted);font-style:italic;}
+  footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;}
+  a{color:var(--accent);}
+  header.hero a{color:#fff;}
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff;font-size:10.5pt}
+    .wrap{padding:0;max-width:none}
+    header.hero{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,table{box-shadow:none;break-inside:avoid}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Пилот распознавания документов (синтетический пример) · 2026-01-15</h1>
+  <div class="sub">Итоги встречи: пункты обсуждения, договорённости, открытые вопросы</div>
+  <div class="meta">
+    <div><b>Дата и время</b>2026-01-15 · 12:00</div>
+    <div><b>Длительность записи</b>5 мин 20 с</div>
+    <div><b>Заказчик</b>руководитель проекта</div>
+    <div><b>Исполнитель</b>технический лидер</div>
+    <div><b>Запись</b>example-recording.webm (синтетический)</div>
+    <div><b>Транскрипт</b><a href="example-transcript.json">example-transcript.json</a></div>
+  </div>
+</header>
+
+<div class="note">
+  ⚠️ Спикеры в записи не разделены автоматически; реплики атрибутированы по содержанию, имена не звучат. Пример синтетический: встреча, стороны и цифры вымышлены; транскрипт создан вручную, ASR не запускался.
+</div>
+
+<section id="summary" class="card summary">
+  <h3 style="margin-top:0">Кратко</h3>
+  <p>Согласован пилот распознавания сканов договоров поставки: старт в марте, шесть недель, только закрытый контур. Обучение — 300 сканов, контроль — 100 сканов, критерий успеха — точность извлечения полей не ниже 95%. Бюджет пилота не утверждён и обсуждается отдельно в январе.</p>
+</section>
+
+<h2 id="topics"><span class="num">1</span>Основные пункты обсуждения</h2>
+<div class="card"><h3 style="margin-top:0">Задача и демонстрация <span class="tc">00:20</span><span class="tc">00:35</span><span class="tc">00:50</span><span class="tc">01:05</span></h3><ul><li>Около 5000 сканов договоров в год, ручная проверка занимает недели.</li><li>Демо: извлечение полей со сканов, точность около 90% на внутренней выборке из 200 сканов.</li><li>Для пилота выбран один тип документов — договоры поставки.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Данные и закрытый контур <span class="tc">01:20</span><span class="tc">01:35</span><span class="tc">01:50</span><span class="tc">02:05</span></h3><ul><li>Для дообучения передают 300 сканов; больше нельзя из-за режима.</li><li>Данные и модели остаются в контуре заказчика.</li><li>Закрытый контур — обязательное условие согласования пилота.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Сроки и критерии успеха <span class="tc">02:20</span><span class="tc">02:35</span><span class="tc">02:50</span><span class="tc">03:05</span><span class="tc">03:20</span></h3><ul><li>Исходное предложение — шесть недель со стартом в феврале.</li><li>Старт сдвинут на март из-за отчётного периода; завершение в апреле.</li><li>Критерий успеха — точность не ниже 95% на контрольной выборке из 100 сканов.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Разметка, отчётность, бюджет <span class="tc">03:35</span><span class="tc">03:50</span><span class="tc">04:20</span><span class="tc">04:35</span></h3><ul><li>Разметку берёт исполнитель; от заказчика — доступ к сканам в контуре.</li><li>Итоговый отчёт и презентация для руководства — конец апреля.</li><li>Бюджет не утверждён; возврат к вопросу в январе.</li></ul></div>
+
+<h2 id="agreements"><span class="num">2</span>Достигнутые договорённости</h2>
+<table><tr><th style="width:4%">№</th><th style="width:52%">Договорённость</th><th style="width:22%">Кто исполняет</th><th style="width:22%">Таймкоды</th></tr><tr><td>1</td><td><span class="tag agreed">договорились</span> Пилот стартует в марте, длительность — шесть недель, завершение в апреле.<span class="quote">Хорошо, тогда старт в марте, шесть недель, завершение в апреле.</span></td><td>Обе стороны</td><td><span class="tc">02:50</span></td></tr><tr><td>2</td><td><span class="tag agreed">договорились</span> На обучение передаётся 300 сканов договоров поставки.<span class="quote">Для пилота хватит трёхсот сканов, больше пока передать не можем из-за режима.</span></td><td>Заказчик</td><td><span class="tc">01:35</span><span class="tc">04:05</span></td></tr><tr><td>3</td><td><span class="tag agreed">договорились</span> Контрольная выборка — 100 сканов, не попадающих в обучение; собирают обе стороны.<span class="quote">Контрольную выборку собираем вместе, сто сканов, которые не попадут в обучение.</span></td><td>Обе стороны</td><td><span class="tc">03:20</span></td></tr><tr><td>4</td><td><span class="tag agreed">договорились</span> Критерий успеха: точность извлечения полей не ниже 95% на контрольной выборке.<span class="quote">Критерий успеха: точность извлечения полей не ниже девяноста пяти процентов на контрольной выборке.</span></td><td>Исполнитель</td><td><span class="tc">03:05</span></td></tr><tr><td>5</td><td><span class="tag requirement">требование</span> Все работы — только в закрытом контуре заказчика.<span class="quote">Да, закрытый контур для нас обязательное условие, иначе пилот не согласуют.</span></td><td>Заказчик (требование), исполнитель (подтвердил)</td><td><span class="tc">01:50</span><span class="tc">02:05</span></td></tr><tr><td>6</td><td><span class="tag agreed">договорились</span> Разметку данных берёт на себя исполнитель.<span class="quote">Разметку берём на себя мы, от вас нужен только доступ к сканам в контуре.</span></td><td>Исполнитель</td><td><span class="tc">03:50</span></td></tr><tr><td>7</td><td><span class="tag agreed">договорились</span> Итоговый отчёт по пилоту и презентация для руководства — исполнитель, конец апреля.<span class="quote">Итоговый отчёт по пилоту готовим мы, презентация для руководства в конце апреля.</span></td><td>Исполнитель</td><td><span class="tc">04:20</span></td></tr><tr><td>8</td><td><span class="tag agreed">договорились</span> Протокол встречи и список доступов — исполнитель, до конца недели.<span class="quote">Хорошо, протокол и список доступов отправлю до конца недели.</span></td><td>Исполнитель</td><td><span class="tc">04:50</span><span class="tc">05:05</span></td></tr></table>
+
+<h2 id="open"><span class="num">3</span>Открытые вопросы</h2>
+<table><tr><th style="width:40%">Вопрос</th><th>Статус / комментарий</th><th style="width:20%">Таймкоды</th></tr><tr><td>Бюджет пилота</td><td>Не утверждён; заказчик вернётся отдельным письмом в январе.</td><td><span class="tc">04:35</span></td></tr><tr><td>Состав доступов к сканам в контуре</td><td>Список готовит исполнитель до конца недели.</td><td><span class="tc">04:50</span><span class="tc">05:05</span></td></tr></table>
+
+<h2 id="steps"><span class="num">4</span>Следующие шаги</h2>
+<div class="card"><ol><li><b>Исполнитель:</b> Прислать протокол встречи и список нужных доступов до конца недели. <span class="tc">05:05</span></li><li><b>Заказчик:</b> Вернуться к бюджету пилота отдельным письмом в январе. <span class="tc">04:35</span></li><li><b>Обе стороны:</b> Собрать контрольную выборку из 100 сканов, не попадающих в обучение. <span class="tc">03:20</span></li></ol></div>
+
+<footer>
+  <p><b>Методика:</b> автоматическая транскрибация faster-whisper (модель large-v3, язык ru); 22 сегментов; сборка отчёта 2026-12-09</p>
+  <p><b>Транскрипт:</b> <a href="example-transcript.json">example-transcript.json</a>.
+  Таймкоды указывают на моменты записи. Отчёт — черновик для проверки человеком,
+  не юридически значимый протокол.</p>
+</footer>
+
+</div>
+</body>
+</html>

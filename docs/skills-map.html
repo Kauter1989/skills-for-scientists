@@ -515,7 +515,13 @@
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── templates/
-│   └── sci-literature-news/    <span class="new">← научный дайджест литературы</span>
+│   ├── sci-literature-news/    <span class="new">← научный дайджест литературы</span>
+│   │   ├── SKILL.md
+│   │   ├── examples/
+│   │   ├── references/
+│   │   ├── scripts/
+│   │   └── templates/
+│   └── meeting-report/         <span class="new">← запись встречи → транскрипт → HTML + PDF</span>
 │       ├── SKILL.md
 │       ├── examples/
 │       ├── references/
@@ -635,6 +641,14 @@
       io: "Pachca MCP/REST → snapshot + analysis + actions → HTML + .pachca/*.md + outbox/",
       links: "../integrations/pachca-report/SKILL.md",
       metrics: ["Messages", "Inactive > 2d", "Blocked projects", "Evidence coverage"]
+    },
+    {
+      id: "meeting-report", name: "/meeting-report", domain: "report", status: "existing", priority: "P1",
+      blocks: ["report"],
+      sum: "Запись встречи → транскрипт с таймкодами (faster-whisper, локально) → автономный HTML и PDF: пункты обсуждения, договорённости с таймкодом и цитатой-доказательством, открытые вопросы, шаги. Без диаризации и облака.",
+      io: "запись (webm/mp4/…) → WAV → transcript.json → analysis.json → report.html + report.pdf",
+      links: "../reports/meeting-report/SKILL.md",
+      metrics: ["Evidence coverage", "Standalone HTML", "PDF valid"]
     },
 
     // --- разработка ---
@@ -1070,7 +1084,8 @@
       steps: [
         { t: "/evidence-ledger", c: "new" }, { t: "/metrics-snapshot", c: "new" },
         { t: "/technical-writing", c: "new" }, { t: "/report", c: "new" },
-        { t: "/pptx-report", c: "implemented" }, { t: "/dev-pr-report-html", c: "implemented" }
+        { t: "/pptx-report", c: "implemented" }, { t: "/dev-pr-report-html", c: "implemented" },
+        { t: "/meeting-report", c: "implemented" }
       ]
     },
     {
