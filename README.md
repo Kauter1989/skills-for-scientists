@@ -27,6 +27,7 @@ Priority order: **harness → dev → science → integrations → reports**.
 | [`pptx-report`](reports/pptx-report/SKILL.md) | `reports/` | Rigorous PPTX presentations and analytical reports: research talks, project reports and management analytics | `deck.pptx`, PNG previews |
 | [`pachca-report`](integrations/pachca-report/SKILL.md) | `integrations/` | Pachca chats to an interactive HTML report (form v2): structured summary, personal-messages panel, project progress and blockers with editable message drafts and scope-gated send buttons (outbox queue), participant activity with >2-day silence, MD exclusions, and permission-checked channel tasks | standalone `report.html`, `.pachca/*.md`, `.pachca/outbox/` |
 | [`sci-literature-news`](reports/sci-literature-news/SKILL.md) | `reports/` | Personal scientific literature digest: saved directions and period, Q1/A*/Q2 search, synthesis, dataset table, criteria and standalone HTML | `profile.md`, `candidates.json`, `analysis.json`, `report.html` |
+| [`meeting-report`](reports/meeting-report/SKILL.md) | `reports/` | Local meeting recording → timestamped transcript (faster-whisper) → standalone HTML and PDF with discussion points, agreements backed by timecode + quote evidence, open questions and next steps; no diarization, no cloud | `transcript.json`, `транскрипт-встречи.txt`, `analysis.json`, `report.html`, `report.pdf` |
 
 ### Meta-skills
 
@@ -77,6 +78,17 @@ ranking evidence, synthesizes themes with DOI citations, lists new datasets and
 explains the inclusion criteria. The HTML report is standalone.
 Example: [`reports/sci-literature-news/examples/example-report.html`](reports/sci-literature-news/examples/example-report.html).
 
+`meeting-report` transcribes a local meeting recording (webm/mp4/m4a/wav/ogg/mp3)
+with faster-whisper (VAD, GPU with CPU fallback), then builds a standalone HTML
+report and a PDF via headless Chrome/Edge print. Every agreement must carry a
+timecode and a verbatim quote that validators match against the transcript;
+fabricated evidence fails the strict build. Speaker diarization is out of scope
+(v1 attributes by content with an explicit disclaimer); the recording never
+leaves the machine. Verification scripts use only the standard library; ASR
+dependencies (`faster-whisper`, `av`, `numpy`) and the one-time model download
+are explained in the skill.
+Example: [`reports/meeting-report/examples/example-report.html`](reports/meeting-report/examples/example-report.html).
+
 ## Domains and prefixes
 
 A skill name starts with its domain prefix; the folder defines the area:
@@ -120,6 +132,9 @@ Copy-Item -Recurse .\integrations\pachca-report "$env:USERPROFILE\.config\openco
 
 # Windows: scientific literature news
 Copy-Item -Recurse .\reports\sci-literature-news "$env:USERPROFILE\.config\opencode\skill\sci-literature-news"
+
+# Windows: meeting recording to HTML/PDF report
+Copy-Item -Recurse .\reports\meeting-report "$env:USERPROFILE\.config\opencode\skill\meeting-report"
 ```
 
 ```bash
@@ -129,6 +144,7 @@ cp -r dev/dev-pr-report-html ~/.config/opencode/skill/
 cp -r reports/pptx-report ~/.config/opencode/skill/
 cp -r integrations/pachca-report ~/.config/opencode/skill/
 cp -r reports/sci-literature-news ~/.config/opencode/skill/
+cp -r reports/meeting-report ~/.config/opencode/skill/
 ```
 
 After installation, verify that the `skill` tool finds the skill. Before
@@ -241,7 +257,13 @@ skills-for-scientists/
 │   │   ├── references/
 │   │   ├── scripts/
 │   │   └── templates/
-│   └── sci-literature-news/
+│   ├── sci-literature-news/
+│   │   ├── SKILL.md
+│   │   ├── examples/
+│   │   ├── references/
+│   │   ├── scripts/
+│   │   └── templates/
+│   └── meeting-report/
 │       ├── SKILL.md
 │       ├── examples/
 │       ├── references/
@@ -312,6 +334,14 @@ python scripts/build_report.py --example -o examples/example-report.html --stric
 python scripts/check_report.py examples/example-report.html
 python scripts/validate_analysis.py examples/example-candidates.json examples/example-analysis.json --strict
 python scripts/profile.py --file examples/example-profile.md check
+
+# Meeting report example (synthetic, no ASR, no network)
+cd ../meeting-report
+python scripts/make_example.py
+python scripts/build_report.py --example -o examples/example-report.html --strict
+python scripts/validate_analysis.py examples/example-transcript.json examples/example-analysis.json --strict
+python scripts/check_report.py examples/example-report.html
+python scripts/make_pdf.py examples/example-report.html -o examples/example-report.pdf
 ```
 
 Scripts use only the Python 3.9+ standard library. The Pachca plugin tests use
